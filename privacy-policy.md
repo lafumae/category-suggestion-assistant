@@ -24,18 +24,32 @@ only when you click a button in its popup — read that page and accept the sugg
 then click Save. Previewing ("Dry-run") is the default and changes nothing; applying requires you
 to tick a separate confirmation first.
 
+It can also work through a list. On a Shopify admin product list page that you have filtered
+yourself, pressing "Preview these" reads the product links the page is already showing and then
+moves the tab through those products one at a time, reporting what it found for each and returning
+you to the list. Nothing is changed until you read the results and press Apply. It never pages
+through your catalogue on its own: only the products already on the page you were looking at are
+used.
+
 ## What it reads
 
-Only the currently open Shopify admin product page, and only while you have asked it to run:
+Only Shopify admin pages, and only while you have asked it to run.
+
+On a product page:
 
 - the product's suggested and current category
 - whether metafield suggestions are pending, and the label describing them
 - the product's numeric ID and URL, taken from the address bar
 - whether the Save action was confirmed by the admin UI
 
-It does not read any other tab, any other site, or any part of the Shopify admin outside the
-product page you are on. It does not read your Shopify password, payment details, customer data,
-or order data.
+On a product list page, when you start a batch:
+
+- the product links the page is already displaying, which is where the list of products to work
+  through comes from. Nothing else on that page is read, and no further pages are requested.
+
+It does not read any other tab, any other site, or any part of the Shopify admin other than the
+product and product-list pages described above. It does not read your Shopify password, payment
+details, customer data, or order data.
 
 ## What it stores, and where
 
@@ -51,6 +65,9 @@ taking part in a pilot — which happens only if you export the file and send it
 
 ## What it does not do
 
+- It does not act on its own. Every run starts with a button press in the popup; a batch then
+  continues in the tab in front of you until it finishes or you press Stop, and nothing is
+  scheduled, queued for later, or run while you are away.
 - No data is transmitted to the developer or to any third party.
 - No analytics, telemetry, crash reporting, advertising, or tracking of any kind.
 - No cookies are set or read by the extension.
