@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Taxonomy Manager
+title: Category Suggestion Assistant
 ---
 
-# Taxonomy Manager
+# Category Suggestion Assistant
 
 A Chrome extension for Shopify merchants.
 

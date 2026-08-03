@@ -1,13 +1,14 @@
 ---
 layout: default
-title: "Privacy Policy — Taxonomy Manager"
+title: "Privacy Policy — Category Suggestion Assistant"
 ---
+
 
 
 _Last updated: 2026-08-03_
 
-This policy covers the **Taxonomy Manager** Chrome extension. It is short because the extension
-does very little with data: it has no server, no account, and no analytics.
+This policy covers the **Category Suggestion Assistant** Chrome extension. It is short because
+the extension does very little with data: it has no server, no account, and no analytics.
 
 ## The short version
 

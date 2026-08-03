@@ -1,6 +1,6 @@
 # taxonomy-manager (public site)
 
-The public pages for the Taxonomy Manager Chrome extension: a short description and the privacy
+The public pages for the Category Suggestion Assistant Chrome extension: a short description and the privacy
 policy the Chrome Web Store listing points at.
 
 The extension's source lives elsewhere; this repository exists so the privacy policy has a stable
