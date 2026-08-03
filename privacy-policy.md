@@ -3,8 +3,6 @@ layout: default
 title: "Privacy Policy — Category Suggestion Assistant"
 ---
 
-
-
 _Last updated: 2026-08-03_
 
 This policy covers the **Category Suggestion Assistant** Chrome extension. It is short because
@@ -27,9 +25,11 @@ to tick a separate confirmation first.
 It can also work through a list. On a Shopify admin product list page that you have filtered
 yourself, pressing "Preview these" reads the product links the page is already showing and then
 moves the tab through those products one at a time, reporting what it found for each and returning
-you to the list. Nothing is changed until you read the results and press Apply. It never pages
-through your catalogue on its own: only the products already on the page you were looking at are
-used.
+you to the list. Nothing is changed until you read the results and press Apply, and Apply then
+visits only the products the preview reported would change — not the rest of the list. A batch
+belongs to the tab you started it in: other tabs, including tabs open on a different store, are
+left alone. It never pages through your catalogue on its own: only the products already on the
+page you were looking at are used.
 
 ## What it reads
 
@@ -59,6 +59,9 @@ save was confirmed — using the browser's `chrome.storage.local` API. That stor
 - **local to your browser profile.** It is not synced to a Google account and not transmitted.
 - **readable and removable by you.** The popup has an "export" button that writes the entire
   history to a JSON file you choose to save. Removing the extension deletes the storage with it.
+- **kept to the most recent 200 runs per store.** Browser storage is limited, and a full store
+  would stop a batch part-way through. When a batch starts, run records older than the newest 200
+  for that store are deleted. Export first if you want to keep everything.
 
 These records exist so you can see what was changed, and so you can send them to us if you are
 taking part in a pilot — which happens only if you export the file and send it yourself.
