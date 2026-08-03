@@ -1,4 +1,4 @@
-# taxonomy-manager (public site)
+# category-suggestion-assistant (public site)
 
 The public pages for the Category Suggestion Assistant Chrome extension: a short description and the privacy
 policy the Chrome Web Store listing points at.
