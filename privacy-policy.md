@@ -3,9 +3,9 @@ layout: default
 title: "Privacy Policy — Category Suggestion Assistant"
 ---
 
-_Last updated: 2026-08-03_
+_Last updated: 2026-08-06_
 
-This policy covers the **Category Suggestion Assistant** Chrome extension. It is short because
+This policy covers the **Category Suggestion Assistant for Shopify** Chrome extension. It is short because
 the extension does very little with data: it has no server, no account, and no analytics.
 
 ## The short version
@@ -28,8 +28,15 @@ moves the tab through those products one at a time, reporting what it found for 
 you to the list. Nothing is changed until you read the results and press Apply, and Apply then
 visits only the products the preview reported would change — not the rest of the list. A batch
 belongs to the tab you started it in: other tabs, including tabs open on a different store, are
-left alone. It never pages through your catalogue on its own: only the products already on the
-page you were looking at are used.
+left alone.
+
+To plan a batch — and only then — the extension may turn the pages of that same filtered list,
+using the admin's own Next/Previous controls in the tab in front of you, so a range like
+"products 51–200" can be found (the admin shows 50 per page). This happens only when you press a
+button, is capped at 20 pages / 1,000 products, never leaves the filter you set, and puts the
+list back on the page you were looking at. It reads the product links and nothing else. The
+extension never browses your store on its own initiative, and never runs when you are not
+watching.
 
 ## What it reads
 
@@ -42,10 +49,11 @@ On a product page:
 - the product's numeric ID and URL, taken from the address bar
 - whether the Save action was confirmed by the admin UI
 
-On a product list page, when you start a batch:
+On a product list page, when you plan or start a batch:
 
-- the product links the page is already displaying, which is where the list of products to work
-  through comes from. Nothing else on that page is read, and no further pages are requested.
+- the product links the list is displaying — including, when you ask for a range or a count, the
+  links on further pages of that same filtered list, reached with the admin's own pagination as
+  described above. Nothing else on those pages is read.
 
 It does not read any other tab, any other site, or any part of the Shopify admin other than the
 product and product-list pages described above. It does not read your Shopify password, payment
@@ -54,14 +62,22 @@ details, customer data, or order data.
 ## What it stores, and where
 
 The extension writes a record of each run — what it observed, what it accepted, and whether the
-save was confirmed — using the browser's `chrome.storage.local` API. That storage is:
+save was confirmed — using the browser's `chrome.storage.local` API. Each record also holds a few
+timings for that product: how long the admin page took to load and how long each step it waited for
+took. They are there so a run that felt slow can be explained, and so the estimate the popup shows
+("about 20 minutes left") is measured rather than guessed. Alongside the run records it keeps a
+small, capped log of the extension's own failures (for example "the save bar would not clear"),
+and each run notes the page environment it ran in — the browser build, the admin's language, the
+window size. These describe the page and the extension, not you. That storage is:
 
 - **local to your browser profile.** It is not synced to a Google account and not transmitted.
 - **readable and removable by you.** The popup has an "export" button that writes the entire
   history to a JSON file you choose to save. Removing the extension deletes the storage with it.
-- **kept to the most recent 200 runs per store.** Browser storage is limited, and a full store
-  would stop a batch part-way through. When a batch starts, run records older than the newest 200
-  for that store are deleted. Export first if you want to keep everything.
+- **trimmed to a size limit.** Browser storage is limited, and filling it would stop a batch
+  part-way through. When a run or batch starts, the oldest run records for that store are deleted
+  until the history fits within a few megabytes; the most recent runs, and every record from the
+  current calendar month, are always kept. The failure log keeps only its most recent entries
+  within a small fixed cap. Export first if you want to keep everything.
 
 These records exist so you can see what was changed, and so you can send them to us if you are
 taking part in a pilot — which happens only if you export the file and send it yourself.
@@ -72,7 +88,9 @@ taking part in a pilot — which happens only if you export the file and send it
   continues in the tab in front of you until it finishes or you press Stop, and nothing is
   scheduled, queued for later, or run while you are away.
 - No data is transmitted to the developer or to any third party.
-- No analytics, telemetry, crash reporting, advertising, or tracking of any kind.
+- No analytics, telemetry, advertising, or tracking of any kind. The failure log described above
+  never leaves your browser; it exists so you can see (and choose to share, via export) why
+  something went wrong.
 - No cookies are set or read by the extension.
 - No remote code is loaded or executed. All code ships inside the extension package.
 - Nothing is sold, rented, or shared. There is no recipient to share with.
