@@ -31,11 +31,12 @@ at a time in front of you, and stops the moment you ask it to.
 
 ## How to get it
 
-It is **not on the Chrome Web Store yet** — it is in a private pilot, so the way in is to ask for a
-copy. Email <dlatjswo9@gmail.com> with the name of your Shopify store and we will send you the
-package and a short guide.
+It is in a **private pilot**. The Chrome Web Store listing is unlisted, so searching the store will
+not find it — you need the link. Email <dlatjswo9@gmail.com> with the name of your Shopify store and
+we will send it to you, along with a short guide.
 
-Installing what we send takes a couple of minutes:
+Some pilots are sent a package to install by hand instead, because those builds carry no monthly
+cap. If that is what you were sent:
 
 1. Unzip the folder somewhere permanent — `~/category-suggestion-assistant`, say. **Do not move or
    delete it afterwards**: Chrome loads the extension from that folder every time it starts.
@@ -44,12 +45,8 @@ Installing what we send takes a couple of minutes:
 4. Pin it to the toolbar — click the puzzle-piece icon, then the pin beside "Category Suggestion
    Assistant for Shopify".
 
-Chrome will say that developer-mode extensions are running. That is what an unpublished extension
-looks like; it is safe to dismiss, and it comes back each time Chrome starts. When the store listing
-goes live this whole section becomes a single Install button.
-
-Pilot copies carry no monthly cap — a pilot is for finding out whether the tool is useful on your
-catalogue, and running out part-way through would answer a different question.
+Chrome will then say that developer-mode extensions are running. That is what a hand-installed
+extension looks like; it is safe to dismiss, and it comes back each time Chrome starts.
 
 You will need Chrome 105 or newer, and a Shopify admin in English or Korean — other admin languages
 are not supported yet.
